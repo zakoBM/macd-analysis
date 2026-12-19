@@ -1,0 +1,176 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}   
+\usepackage[polish]{babel}    
+\usepackage[T1]{fontenc}
+\usepackage[a4paper, margin=0.5in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+
+\title{Projekt 1 - wskaźnik MACD}
+\author{Dawid Bindek}
+\date{1 kwietnia 2025}
+
+\begin{document}
+
+\maketitle 
+
+\tableofcontents
+
+\newpage
+
+\section{Wstęp}
+Celem niniejszego projektu jest implementacja wskaźnika MACD (Moving Average Convergence Divergence), analiza jego zachowania oraz sformułowanie wniosków dotyczących jego efektywności i zastosowania. Projekt ma na celu określenie sytuacji, w których wskaźnik MACD jest szczególnie skuteczny, oraz wskazanie przypadków, w których jego użycie może być mniej wiarygodne.
+
+Do przeprowadzenia analizy wykorzystane zostaną rzeczywiste dane, obejmujące wartości zamknięcia ETF SPDR S\&P 500 z pięciu lat. Analiza ta pozwoli na ocenę wskaźnika MACD w różnych warunkach rynkowych oraz umożliwi identyfikację potencjalnych ograniczeń i zalet związanych z jego stosowaniem.
+
+\section{Wskaźnik MACD}
+Wskaźnik MACD to popularne narzędzie analizy technicznej, które służy do identyfikacji kierunku trendu, jego siły oraz potencjalnych punktów zwrotnych na rynku.
+    \subsection{Zasada działania}
+    Wskaźnik MACD opiera się na analizie dwóch krzywych: linii MACD oraz linii sygnału (Signal).
+    \subsection{Wykładnicza średnia krocząca}
+    Wykładnicza średnia krocząca (ang. Exponential Moving Average, EMA) jest odmianą średniej ważonej, w której wagi przypisywane wcześniejszym wartościom maleją wykładniczo. Dzięki temu EMA reaguje szybciej na zmiany cen niż prosta średnia ruchoma (SMA). Jest to podstawowe narzędzie wykorzystywane przy wyznaczaniu wskaźnika MACD.
+    
+    Wartość EMA dla i-tego przedziału czasu można obliczyć za pomocą równania:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\textwidth]{wzor.png}
+        \caption{Równanie w postaci jawnej}
+        \label{fig:wykres8}
+    \end{figure}
+    gdzie:
+    \begin{itemize}
+        \item cena zamknięcia w i-tym przedziale czasu: x$_i$,
+        \item liczba okresów: N,
+        \item współczynnik wygładzający: $\alpha = \frac{2}{N + 1}$.
+    \end{itemize}
+    EMA jest stosowana w obliczeniach MACD do wyznaczania zarówno linii MACD (różnicy między dwiema wykładniczymi średnimi kroczącymi o różnych okresach), jak i linii sygnału, która jest wykładniczą średnią kroczącą linii MACD.
+    \subsection{Linia MACD}
+    Linia MACD jest obliczana jako różnica między dwoma wykładniczymi średnimi kroczącymi o różnych okresach:
+    \begin{itemize}
+        \item Szybka wykładnicza średnia krocząca — obliczana zwykle na podstawie ostatnich 12 okresów.
+        \item Wolna wykładnicza średnia krocząca — obliczana zwykle na podstawie ostatnich 26 okresów.
+    \end{itemize}
+    \[
+    MACD = EMA(12) - EMA(26)
+    \]
+    \subsection{Lina SIGNAL}
+    Linia SIGNAL to zazwyczaj 9-okresowa wykładnicza średnia krocząca linii MACD.
+    \subsection{Interpretacja wyników}
+    Interpretacja wyników wskaźnika MACD opiera się głównie na analizie przecięć linii MACD oraz linii sygnału. Kluczowe sygnały to:
+    \begin{itemize}
+        \item Sygnał kupna - gdy linia MACD przecina linię sygnału od dołu
+        \item Sygnał sprzedaży - gdy linia MACD przecina linię sygnału od góry
+    \end{itemize}
+
+    \section{Implementacja wskaźnika MACD}
+    \subsection{Założenia projektowe}
+    W projekcie podczas implementacji wskaźnika MACD zastosowano standardowe okresy 12, 26, oraz 9. Wybór tych okresów jest uzasadniony ich popularnością i skutecznością w analizie rynkowej.
+    \subsection{Dane wejściowe}
+    Analiza wskaźnika MACD została przeprowadzona na historycznych danych ETF SPDR S\&P 500, obejmujących wartości zamknięcia z okresu od 01.01.2020 do 31.12.2024. Przedział ten pozwala na uwzględnienie różnych faz rynkowych, takich jak okresy wzrostów, spadków oraz konsolidacji.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\textwidth]{index_values.png}
+        \caption{Wykres prezentujący wartość ETF SPDR S\&P 500 w okresie od 01.01.2020 do 31.12.2024}
+        \label{fig:wykres1}
+    \end{figure}
+    \subsection{Wskaźnik MACD}
+    Wskaźnik MACD dla analizowanego instrumentu wraz z zaznaczonymi punktami przecięć prezentuje się następująco:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\textwidth]{MACD.png}
+        \caption{Wykres prezentujący wskaźnik MACD dla ETF SPDR S\&P 500 wraz z punktami przecięć}
+        \label{fig:wykres2}
+    \end{figure}
+
+    \section{Analiza skuteczności wskaźnika MACD}
+    Aby lepiej ocenić użyteczność wskaźnika MACD w podejmowaniu decyzji o kupnie i sprzedaży, przeanalizowane zostały dwa wybrane przykłady. Przykłady te posłużą do zobrazowania działania wskaźnika w różnych warunkach rynkowych oraz oceny jego skuteczności w generowaniu sygnałów transakcyjnych.
+    \subsection{Pierwszy analizowany przykład}
+    Poniżej przedstawiono analizę wskaźnika MACD dla instrumentu ETF SPDR S\&P 500 w wybranym okresie. Wykresy zawierają zarówno sygnały generowane przez MACD, jak i wartości instrumentu w analizowanym przedziale czasowym.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\textwidth]{MACD_fragment1.png}
+        \caption{Wykres prezentujący wskaźnik MACD dla ETF SPDR S\&P 500 wraz z zaznaczonymi transakcjami}
+        \label{fig:wykres3}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\textwidth]{index_values_fragment1.png}
+        \caption{Wykres prezentujący wartość ETF SPDR S\&P 500 w okresie od 15.05.2023 do 01.08.2023}
+        \label{fig:wykres4}
+    \end{figure}
+    W analizowanym przypadku, zgodnie z sygnałami generowanymi przez wskaźnik MACD, instrument powinien zostać zakupiony 18 maja 2023 roku po cenie 419.23 USD, a sprzedany 27 lipca 2023 roku po cenie 452.49 USD. Transakcja ta przyniosła zysk, co wskazuje na skuteczność wskaźnika w tym przypadku.
+
+    Jednak analizując wykres cenowy, można zauważyć, że:
+    \begin{itemize}
+        \item Instrument mógł zostać zakupiony wcześniej za niższą cenę.
+        \item Można było również sprzedać go wcześniej za wyższą cenę.
+    \end{itemize}
+    \subsection{Drugi analizowany przykład}
+    W tym przypadku przeanalizowano dwie następujące po sobie transakcje, oparte na sygnałach generowanych przez wskaźnik MACD. Poniższe wykresy przedstawiają wskaźnik MACD oraz wartość ETF SPDR S\&P 500 w analizowanym okresie.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\textwidth]{MACD_fragment2.png}
+        \caption{Wykres prezentujący wskaźnik MACD dla ETF SPDR S\&P 500 wraz z zaznaczonymi transakcjami}
+        \label{fig:wykres5}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\textwidth]{index_values_fragment2.png}
+        \caption{Wykres prezentujący wartość ETF SPDR S\&P 500 w okresie od 15.03.2021 do 20.06.2021}
+        \label{fig:wykres6}
+    \end{figure}
+    W analizowanym przypadku wskaźnik MACD wygenerował sygnały prowadzące do dwóch transakcji:
+    \begin{itemize}
+        \item Pierwsza transakcja: Zakup instrumentu 29 marca 2021 roku po cenie 395.78 USD i sprzedaż 23 kwietnia 2021 roku po cenie 416.74 USD.
+        \item Druga transakcja: Ponowny zakup 27 maja 2021 roku po cenie 419.29 USD i sprzedaż 17 czerwca 2021 roku po cenie 421.97 USD.
+    \end{itemize}
+    Ponownie transakcje zakończyły się zyskiem, co sugeruje skuteczność wskaźnika MACD w tym okresie. Jednak dokładniejsza analiza wykresów cenowych po raz kolejny prowadzi do następujących wniosków:
+    \begin{itemize}
+        \item Instrument mógł być kupowany wcześniej po niższej cenie, co zwiększyłoby zysk.
+        \item Można było także sprzedawać go wcześniej za wyższą cenę, co również mogłoby poprawić wyniki transakcji.
+    \end{itemize}
+    \subsection{Wnioski}
+    Chociaż transakcje dokonane zgodnie z sygnałami wskaźnika MACD były zyskowne, w każdym przypadku można było zauważyć pewne rozbieżności względem najbardziej optymalnych momentów zakupu i sprzedaży.
+
+    \section{Wykorzystane wskaźnik MACD jako strategi inwestycyjnej}
+    Aby dokładniej ocenić skuteczność wskaźnika MACD, przeprowadzono symulację, w której każdorazowo, gdy wskaźnik generował sygnał kupna lub sprzedaży, dokonywano odpowiedniej operacji.
+    \subsection{Założenia symulacji}
+    W celu uproszczenia analizy przyjęto następujące założenia symulacyjne:
+    \begin{itemize}
+        \item Kapitał początkowy wynosił 1000 jednostek ETF SPDR S\&P 500.
+        \item Przy każdym sygnale kupna nabywany jest maksymalny możliwy wolumen dostępny za posiadany kapitał.
+        \item Przy każdym sygnale sprzedaży sprzedawany jest cały posiadany wolumen.
+        \item Zakup wolumenu ułamkowego nie jest możliwy — transakcje dotyczą jedynie pełnych jednostek.
+        \item Wstrzymuje się od dokonywania jakichkolwiek transakcji przez pierwsze 26 dni w celu uniknięcia błędów wynikających z początkowego okresu obliczania wskaźnika MACD.
+    \end{itemize}
+    \subsection{Wyniki symulacji}
+    Początkowo wartość portfela wyniosła 324 870 USD. W trakcie pięcioletniego okresu dokonano łącznie 52 transakcji, z czego 28 zakończyło się zyskiem, a 24 stratą. Ostatecznie wartość portfela wzrosła do 496 219 USD, co oznacza wzrost o około 50\% w stosunku do wartości początkowej.
+
+    Poniższy wykres przedstawia, jak zmieniała się wartość portfela w czasie:
+    
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\textwidth]{wallet_history.png}
+        \caption{Wykres prezentujący wartość portfela w czasie}
+        \label{fig:wykres7}
+    \end{figure}
+
+    Pomimo że liczba transakcji zyskownych i stratnych jest zbliżona, ostateczny wynik wskazuje na wzrost wartości portfela. Na wykresie widać, że w szerszej perspektywie wartość portfela sukcesywnie rosła, co sugeruje, że zastosowana strategia inwestycyjna oparta na wskaźniku MACD okazała się skuteczna.
+    \subsection{Porównanie ze strategią \textit{Buy and Forget}}
+    Chociaż wyniki strategii opartej na wskaźniku MACD są pozytywne, to nadal nie wiemy jak skuteczna jest to metoda, aby ocenić jej rzeczywistą skuteczność porównamy ją z metodą \textit{Buy and Forget}.
+
+    Strategia \textit{Buy and Forget} polega na zakupie maksymalnego możliwego wolumenu na początku okresu analizy i sprzedaży całości dopiero na końcu tego okresu.
+
+    Po zastosowaniu strategii \textit{Buy and Forget}, wartość portfela na koniec okresu wyniosła 586 080 USD, co oznacza wzrost o prawie 80\%. Dla przypomnienia, strategia oparta na wskaźniku MACD przyniosła wzrost na poziomie jedynie około 50\%.
+
+    Porównanie to wskazuje, że chociaż strategia oparta na MACD może być skuteczna w generowaniu zysków, w tym przypadku jej wyniki są zauważalnie słabsze w porównaniu z chociażby tak prostym podejściem jak \textit{Buy and Forget}.
+
+    \section{Podsumowanie}
+    Wskaźnik MACD poprawnie identyfikuje długotrwałe trendy, ale ma trudności z szybkim reagowaniem na krótkoterminowe zmiany. Chociaż wyniki uzyskane przy jego zastosowaniu jako strategii inwestycyjnej są pozytywne, znacząco odbiegają od najbardziej optymalnych.
+
+    Wskaźnik dobrze identyfikuje ogólne kierunki trendów, jednak często opóźnia się w wychwytywaniu chwilowych, najlepszych momentów do zakupu lub sprzedaży. Z tego względu MACD sprawdza się dobrze jako narzędzie do oceny ogólnych trendów rynkowych, ale nie powinien być używany jako samodzielna strategia inwestycyjna.
+
+    Zaleca się stosowanie wskaźnika MACD jako jednego z elementów szerszej analizy, uzupełnionego o inne elementy takie jak dodatkowe wskaźniki oraz metody analizy, aby uzyskać bardziej precyzyjne sygnały transakcyjne i poprawić efektywność strategii.
+
+\end{document}
